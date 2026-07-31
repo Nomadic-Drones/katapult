@@ -73,7 +73,7 @@ $(OUT)%.o: %.c $(OUT)autoconf.h
 
 $(OUT)%.ld: %.lds.S $(OUT)autoconf.h
 	@echo "  Preprocessing $@"
-	$(Q)$(CPP) -I$(OUT) -P -MD -MT $@ $< -o $@
+	$(Q)$(CPP) -iquote src -I$(OUT) -P -MD -MT $@ $< -o $@
 
 $(OUT)katapult.elf: $(OBJS_katapult.elf)
 	@echo "  Linking $@"

@@ -253,7 +253,7 @@ flash_complete(void)
  */
 extern uint32_t _flash_flag_start;
 #define FLASH_FLAG_ADDRESS  ((uint32_t)&_flash_flag_start)
-#define FLASH_COMPLETE_MAGIC 0x7C4A8D3FUL
+#include "flash_flag.h" // FLASH_COMPLETE_MAGIC
 
 void
 flash_flag_erase(void)

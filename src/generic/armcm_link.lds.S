@@ -78,11 +78,13 @@ SECTIONS
     } > ram
 
 #if CONFIG_STM32_RESERVE_FLASH_FLAG
-    .flash_flag (NOLOAD) :
+#include "stm32/flash_flag.h" // FLASH_COMPLETE_MAGIC
+    .flash_flag :
     {
         _flash_flag_start = .;
-        _unused_flash_flag_start = . + 4; // flash flag only uses first 4 bytes, rest unused
-        . = . + CONFIG_FLASH_FLAG_SIZE;
+        LONG(FLASH_COMPLETE_MAGIC)
+        _unused_flash_flag_start = .; // flash flag only uses first 4 bytes, rest unused
+        . = _flash_flag_start + CONFIG_FLASH_FLAG_SIZE;
     } > flashflag
 #endif
 
