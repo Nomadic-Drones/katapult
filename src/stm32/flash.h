@@ -13,8 +13,8 @@ int flash_complete(void);
  * Erased (0xFF, the default and also the post-success state) = trust the app.
  * Not erased (arbitrary magic value written) = a flash session is in progress; bootloader stays indefinitely.
  */
-void flash_flag_mark_in_progress(void);
 void flash_flag_mark_complete(void);
+void flash_flag_mark_in_progress(void);
 int flash_flag_check(void);
 #endif
 
