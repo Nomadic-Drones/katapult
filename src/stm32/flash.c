@@ -272,6 +272,7 @@ flash_flag_mark_in_progress(void)
     memset(data, 0xff, sizeof(data));
     data[0] = FLASH_IN_PROGRESS_MAGIC;
     unlock_flash();
+    erase_page(FLASH_FLAG_ADDRESS);
     write_block(FLASH_FLAG_ADDRESS, data);
     lock_flash();
 }
