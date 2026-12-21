@@ -65,10 +65,12 @@ pack is sealed and CAN through the XT90 is the only access.
     application: read REG12 Config (0x9236), keep the REG1 bits (MCU supply), set
     REG2 3.3 V + enable via REG12_CONTROL (0x0098); touch nothing if the read fails
     or REG1 is not enabled. Up to 5 tries, ~30 ms when the BQ answers.
-  - every task run: **kicks the IWDG**. The application starts a 4 s IWDG, which
-    keeps running after the reset into the bootloader and cannot be stopped; a
-    long CAN flash would otherwise be cut by a watchdog reset. Writing the reload
-    key is harmless when the IWDG is not running.
+  - every task run: **kicks the IWDG** (precaution). With the default option
+    bytes (software watchdog) the system reset into the bootloader stops the
+    application's IWDG - measured on hardware: LSI off and IWDG registers at
+    reset values inside Katapult. The kick only matters if the hardware-watchdog
+    option byte (IWDG_SW = 0) is ever set; writing the reload key is harmless
+    when the IWDG is not running.
 - `src/stm32/bms_minilibc.c`: byte-loop memcpy/memmove/memset/memcmp. The
   newlib-nano in Ubuntu's arm-none-eabi 13.2 is speed-optimised (~800 bytes more)
   and the image would no longer fit below the flash-flag page at 0x08001800.

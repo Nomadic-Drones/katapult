@@ -10,9 +10,12 @@
 //     After a BQ power-on reset REG2 is off; until now only the application
 //     switched it on, so a pack whose application is missing or broken could
 //     not be reached over CAN.
-//  3. IWDG kicked. The application starts the 4 s IWDG; it keeps running
-//     after the reset into the bootloader and cannot be stopped, so without
-//     kicking it a CAN flash would be cut off by a watchdog reset.
+//  3. IWDG kicked. Precaution only: with the default option bytes
+//     (IWDG_SW = 1, software watchdog) the system reset into the bootloader
+//     stops the application's IWDG (measured 2026-12-21: LSI off, IWDG
+//     registers at reset values inside Katapult). If a board is ever set to
+//     hardware watchdog (IWDG_SW = 0) the IWDG runs from reset and this kick
+//     keeps a long CAN flash from being cut. Harmless when it isn't running.
 //
 // Copyright (C) 2026 Nomadic Drones. GPLv3 like the rest of Katapult.
 
