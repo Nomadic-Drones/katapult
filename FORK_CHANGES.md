@@ -71,11 +71,13 @@ pack is sealed and CAN through the XT90 is the only access.
     reset values inside Katapult. The kick only matters if the hardware-watchdog
     option byte (IWDG_SW = 0) is ever set; writing the reload key is harmless
     when the IWDG is not running.
-- `src/stm32/bms_minilibc.c`: byte-loop memcpy/memmove/memset/memcmp. The
-  newlib-nano in Ubuntu's arm-none-eabi 13.2 is speed-optimised (~800 bytes more)
-  and the image would no longer fit below the flash-flag page at 0x08001800.
-  Result: 4492 bytes.
+- **Toolchain:** build with the Arm/ST GNU toolchain (tested: GNU Tools for STM32
+  14.3.rel1, the one in STM32CubeIDE 2.2.0, also used for the BMS app), not the
+  Ubuntu `gcc-arm-none-eabi` package. Ubuntu's newlib-nano is speed-optimised
+  (memcpy 308 bytes instead of 28) and the image no longer fits below the
+  flash-flag page at 0x08001800; the link then fails with "region `rom'
+  overflowed" (safe failure, no bad image). With the ST toolchain: 4488 bytes.
 - `configs/nomadic_bms_balancer_revB.config`: the full build config (team BMS
   config, auto-jump 2 s so the FETs are not delayed at pack connect, LED off).
 
-Build: `make KCONFIG_CONFIG=configs/nomadic_bms_balancer_revB.config`
+Build: `make KCONFIG_CONFIG=configs/nomadic_bms_balancer_revB.config CROSS_PREFIX=<toolchain>/bin/arm-none-eabi-`
